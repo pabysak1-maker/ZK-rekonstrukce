@@ -1,0 +1,207 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* =========================================================================
+   KZ Rekonstrukce — design tokens
+   Base: white / light grey / graphite. Earthy brand colours = accent only.
+   Graphite #343E3E + orange #DE7D2D are taken from public/logo.svg.
+   ========================================================================= */
+@theme {
+    --font-sans: 'Barlow', ui-sans-serif, system-ui, sans-serif;
+    --font-heading: 'Barlow', ui-sans-serif, system-ui, sans-serif;
+
+    /* surfaces */
+    --color-paper: #ffffff;
+    --color-paper-2: #f4f4f2;
+    --color-paper-3: #eceae5;
+
+    /* hairlines */
+    --color-line: #e3e3df;
+    --color-line-strong: #cbcbc6;
+
+    /* graphite */
+    --color-graphite: #343e3e;
+    --color-graphite-2: #2b3434;
+    --color-graphite-deep: #1f2626;
+
+    /* text */
+    --color-ink: #343e3e;
+    --color-ink-muted: #6b7373;
+    --color-ink-light: #9aa0a0;
+
+    /* earthy accents — sparingly */
+    --color-terra: #c4602a;
+    --color-terra-dark: #9a4a20;
+    --color-terra-soft: #f0d5c4;
+    --color-forest: #3a5240;
+
+    /* radius scale */
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* shadcn/ui colour utilities — the components in src/components/ui use
+   border-border, border-input, ring-foreground, bg-background, … so the
+   :root variables below have to be exposed as theme colours. */
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+    --radius: 0.25rem;
+
+    /* shadcn/ui mappings */
+    --background: var(--color-paper);
+    --foreground: var(--color-ink);
+    --card: var(--color-paper);
+    --card-foreground: var(--color-ink);
+    --popover: var(--color-paper);
+    --popover-foreground: var(--color-ink);
+    --primary: var(--color-graphite);
+    --primary-foreground: #ffffff;
+    --secondary: var(--color-paper-2);
+    --secondary-foreground: var(--color-ink);
+    --muted: var(--color-paper-2);
+    --muted-foreground: var(--color-ink-muted);
+    --accent: var(--color-terra);
+    --accent-foreground: #ffffff;
+    --destructive: #b91c1c;
+    --border: var(--color-line);
+    --input: var(--color-line-strong);
+    --ring: var(--color-graphite);
+    --chart-1: var(--color-terra);
+    --chart-2: var(--color-forest);
+    --chart-3: var(--color-paper-3);
+    --chart-4: var(--color-graphite);
+    --chart-5: var(--color-ink-light);
+    --sidebar: var(--color-paper);
+    --sidebar-foreground: var(--color-ink);
+    --sidebar-primary: var(--color-graphite);
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: var(--color-paper-2);
+    --sidebar-accent-foreground: var(--color-ink);
+    --sidebar-border: var(--color-line);
+    --sidebar-ring: var(--color-graphite);
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    html {
+        @apply font-sans scroll-smooth antialiased;
+    }
+
+    body {
+        @apply bg-paper text-ink;
+        font-family: 'Barlow', sans-serif;
+    }
+
+    /* thin, wide display type — the signature of the layout */
+    h1, h2, h3, h4, h5, h6 {
+        font-weight: 300;
+        letter-spacing: -0.02em;
+    }
+
+    ::selection {
+        background: var(--color-terra);
+        color: #ffffff;
+    }
+}
+
+@layer components {
+    /* one content width, equal left and right edges */
+    .wrap {
+        @apply mx-auto w-full max-w-[1400px] px-6 md:px-10;
+    }
+
+    /* giant uppercase display heading */
+    .display {
+        @apply font-light uppercase leading-[0.95] tracking-[-0.02em];
+    }
+
+    /* small uppercase label */
+    .eyebrow {
+        @apply text-[11px] font-medium uppercase tracking-[0.22em];
+    }
+
+    /* hairline that opens every section */
+    .rule {
+        @apply h-px w-full bg-line;
+    }
+
+    /* arrow that answers the pointer */
+    .arrow-mark {
+        @apply inline-block transition-transform duration-300 ease-out;
+    }
+
+    .group:hover .arrow-mark,
+    .group:focus-visible .arrow-mark {
+        transform: translate(3px, -3px);
+    }
+
+    /* the one button pair */
+    .btn-solid {
+        @apply inline-flex h-12 items-center justify-center gap-2 border border-graphite bg-graphite px-7 text-[12px] font-medium uppercase tracking-[0.16em] text-white transition-colors duration-200 hover:bg-graphite-2 focus-visible:ring-2 focus-visible:ring-graphite/40 focus-visible:outline-none;
+    }
+
+    .btn-ghost {
+        @apply inline-flex h-12 items-center justify-center gap-2 border border-graphite/30 bg-transparent px-7 text-[12px] font-medium uppercase tracking-[0.16em] text-graphite transition-colors duration-200 hover:border-graphite hover:bg-graphite hover:text-white focus-visible:ring-2 focus-visible:ring-graphite/40 focus-visible:outline-none;
+    }
+
+    .btn-solid-invert {
+        @apply inline-flex h-12 items-center justify-center gap-2 border border-white bg-white px-7 text-[12px] font-medium uppercase tracking-[0.16em] text-graphite transition-colors duration-200 hover:bg-transparent hover:text-white focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:outline-none;
+    }
+
+    .btn-ghost-invert {
+        @apply inline-flex h-12 items-center justify-center gap-2 border border-white/40 bg-transparent px-7 text-[12px] font-medium uppercase tracking-[0.16em] text-white transition-colors duration-200 hover:border-white hover:bg-white hover:text-graphite focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:outline-none;
+    }
+
+    /* form field on a white card */
+    .field {
+        @apply h-12 w-full border-0 border-b border-line bg-transparent px-0 text-[15px] text-ink transition-colors outline-none placeholder:text-ink-light focus-visible:border-graphite;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+}
