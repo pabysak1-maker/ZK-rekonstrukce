@@ -1,11 +1,13 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
+import HCaptcha from '@hcaptcha/react-hcaptcha'
 import { Label } from '@/components/ui/label'
+import { HCAPTCHA_SITEKEY, useCompactCaptcha } from '@/lib/hcaptcha'
 
 interface ServiceModalProps {
   open: boolean
@@ -20,17 +22,31 @@ export default function ServiceModal({ open, onOpenChange, serviceName }: Servic
     phone: '',
     message: '',
   })
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null)
+  const captchaRef = useRef<HCaptcha>(null)
+  const compactCaptcha = useCompactCaptcha()
+
+  // zavření modalu = token z minula nesmí zůstat, captcha se resetuje
+  useEffect(() => {
+    if (!open) {
+      setCaptchaToken(null)
+      captchaRef.current?.resetCaptcha()
+    }
+  }, [open])
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    console.log('Service inquiry:', { service: serviceName, ...form })
+    if (!captchaToken) return
+    console.log('Service inquiry:', { service: serviceName, ...form, captchaToken })
     setForm({ name: '', email: '', phone: '', message: '' })
+    captchaRef.current?.resetCaptcha()
+    setCaptchaToken(null)
     onOpenChange(false)
   }
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="border-line bg-paper text-ink sm:max-w-md">
+      <DialogContent className="max-h-[90vh] overflow-y-auto border-line bg-paper text-ink sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="display text-2xl text-graphite">Poptat službu</DialogTitle>
         </DialogHeader>
@@ -99,7 +115,19 @@ export default function ServiceModal({ open, onOpenChange, serviceName }: Servic
               placeholder="Popište vaši představu..."
             />
           </div>
-          <button type="submit" className="btn-solid w-full">
+          {HCAPTCHA_SITEKEY && (
+            <HCaptcha
+              ref={captchaRef}
+              sitekey={HCAPTCHA_SITEKEY}
+              reCaptchaCompat={false}
+              size={compactCaptcha ? 'compact' : 'normal'}
+              onVerify={(token) => setCaptchaToken(token)}
+              onExpire={() => setCaptchaToken(null)}
+              onError={() => setCaptchaToken(null)}
+            />
+          )}
+
+          <button type="submit" disabled={!captchaToken} className="btn-solid w-full">
             Odeslat poptávku
           </button>
         </form>

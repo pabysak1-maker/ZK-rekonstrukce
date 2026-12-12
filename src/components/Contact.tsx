@@ -1,8 +1,10 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { motion } from 'framer-motion'
+import HCaptcha from '@hcaptcha/react-hcaptcha'
 import { Label } from '@/components/ui/label'
 import SectionHeading from '@/components/SectionHeading'
 import { Phone, Mail, MapPin, Building2, Instagram, Facebook } from 'lucide-react'
+import { HCAPTCHA_SITEKEY, useCompactCaptcha } from '@/lib/hcaptcha'
 
 export default function Contact() {
   const [form, setForm] = useState({
@@ -11,11 +13,17 @@ export default function Contact() {
     phone: '',
     message: '',
   })
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null)
+  const captchaRef = useRef<HCaptcha>(null)
+  const compactCaptcha = useCompactCaptcha()
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    console.log('Contact form:', form)
+    if (!captchaToken) return
+    console.log('Contact form:', { ...form, captchaToken })
     setForm({ name: '', email: '', phone: '', message: '' })
+    captchaRef.current?.resetCaptcha()
+    setCaptchaToken(null)
   }
 
   return (
@@ -107,7 +115,23 @@ export default function Contact() {
                   />
                 </div>
 
-                <button type="submit" className="btn-solid w-full sm:w-auto">
+                {HCAPTCHA_SITEKEY && (
+                  <HCaptcha
+                    ref={captchaRef}
+                    sitekey={HCAPTCHA_SITEKEY}
+                    reCaptchaCompat={false}
+                    size={compactCaptcha ? 'compact' : 'normal'}
+                    onVerify={(token) => setCaptchaToken(token)}
+                    onExpire={() => setCaptchaToken(null)}
+                    onError={() => setCaptchaToken(null)}
+                  />
+                )}
+
+                <button
+                  type="submit"
+                  disabled={!captchaToken}
+                  className="btn-solid w-full sm:w-auto"
+                >
                   Odeslat zprávu
                 </button>
               </form>

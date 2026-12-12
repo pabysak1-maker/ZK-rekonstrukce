@@ -12,6 +12,11 @@ dist
 dist-ssr
 *.local
 
+# env — Vite čte při startu; .env.example je v gitu jako předloha
+.env
+.env.*
+!.env.example
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
