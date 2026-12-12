@@ -6,7 +6,7 @@ import { smoothScroll, scrollToSection } from '@/lib/smoothScroll'
 const navLinks = [
   { label: 'Služby', href: '#sluzby' },
   { label: 'Postup', href: '#postup' },
-  { label: 'Reference', href: '#reference' },
+  { label: 'Ukázky', href: '#reference' },
   { label: 'Kontakt', href: '#kontakt' },
 ]
 

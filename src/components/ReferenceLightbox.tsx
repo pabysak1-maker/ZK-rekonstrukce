@@ -35,8 +35,7 @@ export default function ReferenceLightbox({ open, onOpenChange, project }: Refer
       <DialogContent className="max-h-[90vh] overflow-y-auto border-line bg-paper text-ink sm:max-w-3xl">
         <DialogHeader>
           <DialogTitle className="display text-xl text-graphite">
-            {project.title}{' '}
-            <span className="eyebrow text-terra-dark">{project.year}</span>
+            {project.title}
           </DialogTitle>
         </DialogHeader>
 
@@ -44,7 +43,7 @@ export default function ReferenceLightbox({ open, onOpenChange, project }: Refer
         <div className="relative overflow-hidden bg-paper-2">
           <img
             src={project.images[activeIndex].url}
-            alt={`${project.title} - foto ${activeIndex + 1}`}
+            alt={project.images[activeIndex].caption}
             className="aspect-[4/3] w-full object-cover"
           />
           <button
@@ -88,8 +87,8 @@ export default function ReferenceLightbox({ open, onOpenChange, project }: Refer
         <div className="space-y-4">
           <p className="leading-relaxed text-ink-muted">{project.description}</p>
           <div>
-            <h4 className="eyebrow text-terra-dark mb-2">Rozsah prací:</h4>
-            <p className="text-sm text-ink-muted">{project.scope}</p>
+            <h4 className="eyebrow text-terra-dark mb-2">Ilustrační fotografie</h4>
+            <p className="text-sm text-ink-muted">{project.images[activeIndex].caption}</p>
           </div>
         </div>
       </DialogContent>

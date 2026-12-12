@@ -11,15 +11,15 @@ export default function Hero() {
   return (
     <section id="uvod" className="relative isolate min-h-screen w-full overflow-hidden bg-graphite-deep">
       <img
-        src="https://picsum.photos/id/1067/1920/1280"
-        alt="Stavební práce"
+        src="/fotky/hero.webp"
+        alt="Interiér v průběhu rekonstrukce"
         className="absolute inset-0 h-full w-full object-cover"
       />
-      {/* scrims — deliberately light so the photo reads, but dark enough that the
-          white text keeps WCAG AA (measured from real pixels: worst-case band is
-          still >6:1). Top band carries the navbar, bottom band the headline. */}
-      <div className="absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-graphite-deep/80 via-graphite-deep/45 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 h-[68%] bg-gradient-to-t from-graphite-deep/95 via-graphite-deep/55 to-transparent" />
+      {/* scrims — the hero photo has a bright wall exactly behind the headline, so
+          the bottom band has to be strong; measured from real pixels, worst-case
+          band stays above 4.5:1 (WCAG AA) for the body copy. */}
+      <div className="absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-graphite-deep/85 via-graphite-deep/60 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-[78%] bg-gradient-to-t from-graphite-deep/96 via-graphite-deep/78 to-transparent" />
 
       <div className="relative flex min-h-screen flex-col justify-end pt-32 pb-14 md:pb-24">
         <div className="wrap">

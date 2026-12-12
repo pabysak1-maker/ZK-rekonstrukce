@@ -23,14 +23,6 @@ export default function Contact() {
       id="kontakt"
       className="relative isolate overflow-hidden bg-graphite-deep py-24 md:py-32"
     >
-      <img
-        src="https://picsum.photos/id/1076/1920/1080"
-        alt=""
-        aria-hidden="true"
-        className="absolute inset-0 h-full w-full object-cover"
-      />
-      <div className="absolute inset-0 bg-graphite-deep/88" aria-hidden="true" />
-
       <div className="relative wrap">
         <motion.div
           initial={{ opacity: 0, y: 24 }}

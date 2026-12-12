@@ -3,7 +3,7 @@ import { scrollToSection, smoothScroll } from '@/lib/smoothScroll'
 
 const navLinks = [
   { label: 'Služby', href: '#sluzby' },
-  { label: 'Reference', href: '#reference' },
+  { label: 'Ukázky', href: '#reference' },
   { label: 'Kontakt', href: '#kontakt' },
 ]
 

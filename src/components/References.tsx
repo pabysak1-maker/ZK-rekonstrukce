@@ -37,7 +37,7 @@ export default function References() {
     <section id="reference" className="bg-paper py-24 md:py-40">
       <div className="wrap">
         <div className="rule mb-12" />
-        <SectionHeading eyebrow="Naše reference" title="Realizované projekty" align="left" />
+        <SectionHeading eyebrow="Naše práce" title="Ukázky služeb" align="left" />
 
         <motion.div
           variants={containerVariants}
@@ -57,7 +57,7 @@ export default function References() {
                 <div className="overflow-hidden bg-paper-2 aspect-[4/3]">
                   <img
                     src={project.cover.url}
-                    alt={project.title}
+                    alt={project.cover.caption}
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
@@ -66,7 +66,7 @@ export default function References() {
                 {/* Meta row */}
                 <div className="mt-5 flex items-center gap-3">
                   <span className="eyebrow text-terra-dark">{project.type}</span>
-                  <span className="eyebrow text-ink-light">{project.year}</span>
+                  <span className="eyebrow text-ink-light">Ilustrační fotografie</span>
                 </div>
 
                 <h3 className="mt-2 text-lg md:text-xl font-normal text-graphite transition-colors group-hover:text-terra">
@@ -77,14 +77,8 @@ export default function References() {
                   {project.description}
                 </p>
 
-                {project.scope && (
-                  <p className="mt-3 text-[13px] text-ink-light">
-                    Rozsah: {project.scope}
-                  </p>
-                )}
-
                 <span className="mt-5 flex items-center gap-2 eyebrow text-graphite">
-                  Zobrazit projekt
+                  Zobrazit fotky
                   <ArrowUpRight className="arrow-mark size-4" strokeWidth={1.5} />
                 </span>
               </button>
