@@ -36,7 +36,7 @@ export default function ReferenceLightbox({ open, onOpenChange, project }: Refer
         <DialogHeader>
           <DialogTitle className="display text-xl text-graphite">
             {project.title}{' '}
-            <span className="eyebrow text-terra">{project.year}</span>
+            <span className="eyebrow text-terra-dark">{project.year}</span>
           </DialogTitle>
         </DialogHeader>
 
@@ -88,7 +88,7 @@ export default function ReferenceLightbox({ open, onOpenChange, project }: Refer
         <div className="space-y-4">
           <p className="leading-relaxed text-ink-muted">{project.description}</p>
           <div>
-            <h4 className="eyebrow text-terra mb-2">Rozsah prací:</h4>
+            <h4 className="eyebrow text-terra-dark mb-2">Rozsah prací:</h4>
             <p className="text-sm text-ink-muted">{project.scope}</p>
           </div>
         </div>

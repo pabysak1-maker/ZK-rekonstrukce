@@ -61,7 +61,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-8 text-[13px] text-white/40 md:flex-row md:items-center md:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-8 text-[13px] text-white/60 md:flex-row md:items-center md:justify-between">
           <p>&copy; {new Date().getFullYear()} KZ Rekonstrukce. Všechna práva vyhrazena.</p>
         </div>
       </div>

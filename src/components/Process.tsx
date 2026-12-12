@@ -61,7 +61,7 @@ export default function Process() {
         >
           {steps.map((step) => (
             <motion.div key={step.number} variants={stepVariants} className="border-t border-line pt-6">
-              <span className="eyebrow text-terra">{step.number}</span>
+              <span className="eyebrow text-terra-dark">{step.number}</span>
               <h3 className="mt-4 text-lg font-normal text-graphite md:text-xl">{step.title}</h3>
               <p className="mt-2 text-[15px] leading-relaxed text-ink-muted">{step.description}</p>
             </motion.div>

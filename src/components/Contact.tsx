@@ -136,7 +136,7 @@ export default function Contact() {
               <div className="flex gap-4">
                 <Phone className="mt-1 text-terra-soft" size={18} strokeWidth={1.5} aria-hidden="true" />
                 <div>
-                  <p className="eyebrow text-white/50">Telefon</p>
+                  <p className="eyebrow text-white/70">Telefon</p>
                   <p className="mt-1 text-[15px] text-white">+420 123 456 789</p>
                 </div>
               </div>
@@ -146,7 +146,7 @@ export default function Contact() {
               <div className="flex gap-4">
                 <Mail className="mt-1 text-terra-soft" size={18} strokeWidth={1.5} aria-hidden="true" />
                 <div>
-                  <p className="eyebrow text-white/50">Email</p>
+                  <p className="eyebrow text-white/70">Email</p>
                   <p className="mt-1 text-[15px] text-white">info@kzrekonstrukce.cz</p>
                 </div>
               </div>
@@ -156,7 +156,7 @@ export default function Contact() {
               <div className="flex gap-4">
                 <MapPin className="mt-1 text-terra-soft" size={18} strokeWidth={1.5} aria-hidden="true" />
                 <div>
-                  <p className="eyebrow text-white/50">Adresa</p>
+                  <p className="eyebrow text-white/70">Adresa</p>
                   <p className="mt-1 text-[15px] text-white">Ulice 123, Praha</p>
                 </div>
               </div>
@@ -166,7 +166,7 @@ export default function Contact() {
               <div className="flex gap-4">
                 <Building2 className="mt-1 text-terra-soft" size={18} strokeWidth={1.5} aria-hidden="true" />
                 <div>
-                  <p className="eyebrow text-white/50">IČO</p>
+                  <p className="eyebrow text-white/70">IČO</p>
                   <p className="mt-1 text-[15px] text-white">12345678</p>
                 </div>
               </div>
@@ -176,7 +176,7 @@ export default function Contact() {
               <div className="flex gap-4">
                 <Instagram className="mt-1 text-terra-soft" size={18} strokeWidth={1.5} aria-hidden="true" />
                 <div>
-                  <p className="eyebrow text-white/50">Instagram</p>
+                  <p className="eyebrow text-white/70">Instagram</p>
                   <a
                     href="https://instagram.com/"
                     target="_blank"
@@ -193,7 +193,7 @@ export default function Contact() {
               <div className="flex gap-4">
                 <Facebook className="mt-1 text-terra-soft" size={18} strokeWidth={1.5} aria-hidden="true" />
                 <div>
-                  <p className="eyebrow text-white/50">Facebook</p>
+                  <p className="eyebrow text-white/70">Facebook</p>
                   <a
                     href="https://facebook.com/"
                     target="_blank"

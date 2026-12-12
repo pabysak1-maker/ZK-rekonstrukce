@@ -65,7 +65,7 @@ export default function References() {
 
                 {/* Meta row */}
                 <div className="mt-5 flex items-center gap-3">
-                  <span className="eyebrow text-terra">{project.type}</span>
+                  <span className="eyebrow text-terra-dark">{project.type}</span>
                   <span className="eyebrow text-ink-light">{project.year}</span>
                 </div>
 

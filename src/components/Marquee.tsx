@@ -5,7 +5,7 @@ export default function Marquee() {
     <div className="flex shrink-0 items-center">
       {services.map((service) => (
         <span key={service.id} className="flex shrink-0 items-center">
-          <span className="eyebrow px-8 text-white/45">{service.title}</span>
+          <span className="eyebrow px-8 text-white/60">{service.title}</span>
           <span className="size-1 shrink-0 rounded-full bg-terra" />
         </span>
       ))}
